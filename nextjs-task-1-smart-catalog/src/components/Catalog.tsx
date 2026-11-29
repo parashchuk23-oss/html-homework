@@ -68,6 +68,17 @@ export default function Catalog() {
         </div>
       </section>
 
+      <div className="filter-actions">
+        <button
+          type="button"
+          className="reset-filters"
+          disabled={search === "" && category === "Усі" && sortOrder === "default"}
+          onClick={() => { setSearch(""); setCategory("Усі"); setSortOrder("default"); }}
+        >
+          Скинути фільтри
+        </button>
+      </div>
+
       <section className="catalog-section" aria-labelledby="catalog-heading">
         <div className="catalog-heading">
           <div>
@@ -88,7 +99,7 @@ export default function Catalog() {
             <span aria-hidden="true">🔎</span>
             <h3>Товарів не знайдено</h3>
             <p>Спробуй змінити назву в пошуку або вибрати іншу категорію.</p>
-            <button type="button" onClick={() => { setSearch(""); setCategory("Усі"); }}>
+            <button type="button" onClick={() => { setSearch(""); setCategory("Усі"); setSortOrder("default"); }}>
               Скинути фільтри
             </button>
           </div>
