@@ -6,7 +6,7 @@ export default function HomePage() {
       <header className="site-header">
         <div className="container header-content">
           <a className="brand" href="./">Smart<span>Catalog</span><i>.</i></a>
-          <span className="header-label">NEXT.JS + TYPESCRIPT</span>
+          <nav className="top-nav" aria-label="Основна навігація"><a href="/">Каталог</a><a href="/about">Про магазин</a></nav>
         </div>
       </header>
 

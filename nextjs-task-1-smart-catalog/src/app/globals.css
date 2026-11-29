@@ -24,3 +24,16 @@ h1{font-size:clamp(48px,7vw,78px);letter-spacing:-3px;line-height:1.03;margin:0 
 
 /* Module 12, task 2: sale badge and crossed-out original price */
 .product-card{position:relative}.sale-badge{position:absolute;top:12px;left:12px;background:#d9483b;color:#fff;font-weight:800;font-size:12px;border-radius:8px;padding:7px 12px;box-shadow:0 4px 10px #40221b20}.price-row{display:flex;flex-wrap:wrap;gap:7px;align-items:baseline}.old-price{color:#8996a0;font-size:13px}
+
+.filter-actions{display:flex;justify-content:flex-end;margin:-20px 0 32px}
+.reset-filters{border:1px solid #b7d8d1;border-radius:10px;background:#ebf8f3;color:#176e62;padding:10px 15px;font-weight:750;font-size:13px}
+.reset-filters:not(:disabled):hover{background:#d7efe7}
+.reset-filters:disabled{opacity:.48;cursor:not-allowed}
+.top-nav{display:flex;gap:21px;align-items:center}
+.top-nav a{text-decoration:none;color:#476473;font-size:13px;font-weight:750}
+.top-nav a:hover,.top-nav a[aria-current="page"]{color:#078e7e}
+.about-page{max-width:850px;padding:80px 0 100px}
+.about-page h1{margin:12px 0 28px}
+.about-page h2{margin:30px 0 15px}
+.about-page p:not(.eyebrow){line-height:1.8;font-size:17px;color:#546e7b}
+.about-back{display:inline-block;text-decoration:none;margin-top:23px;background:#0c9280;color:white;border-radius:11px;padding:13px 19px;font-weight:750}
