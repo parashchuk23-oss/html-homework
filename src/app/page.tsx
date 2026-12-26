@@ -1,6 +1,10 @@
 import Catalog from "../components/Catalog";
+import { products } from "../data/products";
+import { getCatalogSummary } from "../lib/catalog";
 
 export default function HomePage() {
+  const { productCount, categoryCount } = getCatalogSummary(products);
+
   return (
     <div className="page-shell">
       <header className="site-header">
@@ -20,8 +24,8 @@ export default function HomePage() {
               шукай за назвою та фільтруй за категорією.
             </p>
             <div className="hero-details">
-              <span>✦ 8 товарів</span>
-              <span>✦ 4 категорії</span>
+              <span>✦ {productCount}</span>
+              <span>✦ {categoryCount}</span>
               <span>✦ Миттєвий пошук</span>
             </div>
           </div>

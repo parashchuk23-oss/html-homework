@@ -32,3 +32,19 @@ export function formatPrice(price: number) {
 export function getSaleOriginalPrice({ originalPrice, price }: Product) {
   return originalPrice !== undefined && originalPrice > price ? originalPrice : undefined;
 }
+
+const pluralRules = new Intl.PluralRules("uk-UA");
+
+function formatCount(count: number, one: string, few: string, many: string) {
+  const form = pluralRules.select(count);
+  const noun = form === "one" ? one : form === "few" ? few : many;
+  return `${count} ${noun}`;
+}
+
+export function getCatalogSummary(products: readonly Product[]) {
+  const categories = new Set(products.map(product => product.category));
+  return {
+    productCount: formatCount(products.length, "товар", "товари", "товарів"),
+    categoryCount: formatCount(categories.size, "категорія", "категорії", "категорій"),
+  };
+}
