@@ -18,3 +18,13 @@ export function sortProductsByPrice(products: readonly Product[], order: SortOrd
   if (order === "price-desc") sorted.sort((a, b) => b.price - a.price);
   return sorted;
 }
+
+const amountFormatter = new Intl.NumberFormat("uk-UA", {
+  maximumFractionDigits: 0,
+  useGrouping: true,
+});
+
+// Позначення валюти в різних версіях ICU може відрізнятися.
+export function formatPrice(price: number) {
+  return `${amountFormatter.format(price)}\u00a0грн`;
+}
