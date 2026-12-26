@@ -1,4 +1,4 @@
-import { formatPrice } from "../lib/catalog";
+import { formatPrice, getSaleOriginalPrice } from "../lib/catalog";
 import type { Product } from "../types/product";
 
 interface ProductCardProps {
@@ -7,12 +7,14 @@ interface ProductCardProps {
 
 // Окремий компонент: отримує товар через props і показує його дані.
 export default function ProductCard({ product }: ProductCardProps) {
+  const originalPrice = getSaleOriginalPrice(product);
+
   return (
     <article className="product-card">
       <div className="product-visual" aria-hidden="true">
         <span>{product.emoji}</span>
       </div>
-      {product.originalPrice !== undefined && product.originalPrice > product.price && (
+      {originalPrice !== undefined && (
         <span className="sale-badge">Акція</span>
       )}
       <div className="product-body">
@@ -27,8 +29,8 @@ export default function ProductCard({ product }: ProductCardProps) {
         <p className="product-description">{product.description}</p>
         <div className="price-row">
           <p className="product-price">{formatPrice(product.price)}</p>
-          {product.originalPrice !== undefined && product.originalPrice > product.price && (
-            <del className="old-price">{formatPrice(product.originalPrice)}</del>
+          {originalPrice !== undefined && (
+            <del className="old-price">{formatPrice(originalPrice)}</del>
           )}
         </div>
       </div>

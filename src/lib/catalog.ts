@@ -28,3 +28,7 @@ const amountFormatter = new Intl.NumberFormat("uk-UA", {
 export function formatPrice(price: number) {
   return `${amountFormatter.format(price)}\u00a0грн`;
 }
+
+export function getSaleOriginalPrice({ originalPrice, price }: Product) {
+  return originalPrice !== undefined && originalPrice > price ? originalPrice : undefined;
+}
